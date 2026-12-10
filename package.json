@@ -1,0 +1,73 @@
+{
+  "name": "xedoc-voice",
+  "displayName": "Xedoc Voice",
+  "description": "The microphone for Xedoc: speak your message instead of typing it. It only records, and only while you dictate; Xedoc turns the speech into text.",
+  "version": "0.1.0",
+  "publisher": "pegkosa",
+  "preview": true,
+  "pricing": "Free",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pegkosa/xedoc-voice.git"
+  },
+  "homepage": "https://github.com/pegkosa/xedoc-voice#readme",
+  "bugs": {
+    "url": "https://github.com/pegkosa/xedoc-voice/issues"
+  },
+  "icon": "media/xedoc-voice-icon.png",
+  "private": true,
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "xedoc",
+    "voice",
+    "dictation",
+    "microphone",
+    "speech to text"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:xedocVoice.status",
+    "onCommand:xedocVoice.start",
+    "onCommand:xedocVoice.stop",
+    "onCommand:xedocVoice.cancel",
+    "onCommand:xedocVoice.level"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "xedocVoice.selectMicrophone",
+        "title": "Select Microphone",
+        "category": "Xedoc Voice"
+      }
+    ],
+    "configuration": {
+      "title": "Xedoc Voice",
+      "properties": {
+        "xedocVoice.microphone": {
+          "type": "string",
+          "default": "",
+          "description": "The microphone to use. Empty: the system default. Use the command \"Xedoc Voice: Select Microphone\" to choose one."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/voice.test.js",
+    "package": "node --test tests/voice.test.js && node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vsce package --out dist/ && python3 scripts/normalize_vsix.py \"dist/*.vsix\""
+  },
+  "dependencies": {
+    "@picovoice/pvrecorder-node": "1.2.9"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.9.1"
+  }
+}
